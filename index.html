@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Girlfriend Survival Test 🎀</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:#fff4f6;
+ color:#765765;
+ font-family:'Trebuchet MS',sans-serif;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+.card{
+ width:100%;max-width:390px;
+ background:#fffdfb;
+ border:1px solid #f2dce4;
+ border-radius:25px;
+ padding:25px 20px;
+ text-align:center;
+ box-shadow:0 12px 35px #b77b891c;
+}
+.tag{font-size:10px;letter-spacing:3px;color:#c38ca0}
+h1{font:normal 29px Georgia;color:#bd8197}
+p{font-size:14px;line-height:1.8}
+.mascot{font-size:75px;margin:18px}
+.btn,.choice{
+ width:100%;padding:14px;
+ border-radius:15px;
+ cursor:pointer;
+ font-size:14px;
+ margin:6px 0;
+}
+.btn{border:0;background:#d995aa;color:white}
+.choice{
+ border:1px solid #f0dce3;
+ background:#fff5f7;color:#886777;
+}
+.choice:active{transform:scale(.97)}
+.progress{
+ height:5px;background:#f5e6eb;
+ border-radius:20px;margin:20px 0;overflow:hidden
+}
+#bar{height:100%;width:0;background:#d995aa;transition:.3s}
+.hidden{display:none!important}
+#reaction{min-height:65px;margin-top:15px;color:#bd8197}
+.small{font-size:11px;color:#c5a0ac}
+</style>
+</head>
+<body>
+<div class="card">
+
+<div class="tag">OFFICIAL GIRLFRIEND DEPARTMENT ♡</div>
+
+<div id="home">
+ <div class="mascot">🐻‍❄️</div>
+ <h1>Girlfriend Survival Test</h1>
+ <p>
+ Welcome, pretty girl! 🎀<br>
+ You have been selected for a very important examination.
+ </p>
+ <p>
+ Warning: Questions may be stupid.<br>
+ Your boyfriend is responsible.
+ </p>
+ <button class="btn" onclick="begin()">ACCEPT MY FATE ♡</button>
+</div>
+
+<div id="quiz" class="hidden">
+ <div class="tag" id="count">QUESTION 1 / 7</div>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="mascot" id="emoji">🥔</div>
+ <h2 style="font:normal 20px Georgia" id="question"></h2>
+ <div id="answers"></div>
+ <div id="reaction"></div>
+ <button class="btn hidden" id="next" onclick="advance()">NEXT LEVEL →</button>
+</div>
+
+<div id="result" class="hidden">
+ <div class="mascot">🏆</div>
+ <h1 id="rank">SURVIVOR!</h1>
+ <p id="score"></p>
+ <div style="background:#fff3f6;border-radius:18px;padding:18px">
+  <div style="font-size:40px">💌</div>
+  <h2 style="font:normal 21px Georgia;color:#bd8197">
+   OFFICIAL NOTICE
+  </h2>
+  <p>
+   You have successfully completed the test.
+   Unfortunately, you are now sentenced to:
+  </p>
+  <h2 style="color:#bd8197">
+   UNLIMITED HUGS<br>
+   INFINITE KISSES<br>
+   LIFETIME OF MY NONSENSE 😂
+  </h2>
+  <p>
+   No appeal. No refunds.<br>
+   I love you, silly girl. ❤️
+  </p>
+ </div>
+ <button class="btn" onclick="restart()">RETAKE EXAM ↻</button>
+</div>
+
+<div class="small" style="margin-top:22px">
+ made with love and questionable intelligence ♡
+</div>
+</div>
+
+<script>
+const data=[
+{
+ emoji:"🥔",
+ q:"If I suddenly turn into a potato, what will you do?",
+ a:["Fry you 🍟","Keep you in my pocket","Make potato babies","Finally, some peace 😂"],
+ r:[
+ "YOU MONSTER! I AM ORGANIC! 😭",
+ "AWWW. Portable boyfriend. 🥺",
+ "OUR LITTLE POTATO FAMILY!! 🥔",
+ "BREAKUP MEETING SCHEDULED. 🚨"
+ ],
+ c:1
+},
+{
+ emoji:"📱",
+ q:"I said 'I'm fine.' What does that actually mean?",
+ a:[
+ "Everything is fine",
+ "Something is definitely wrong",
+ "Buy me food",
+ "You have 3 seconds to investigate"
+ ],
+ r:[
+ "HAHAHA. INNOCENT BUT WRONG. 😭",
+ "CORRECT! YOU KNOW THE SECRET LANGUAGE.",
+ "FOOD SOLVES 90% OF PROBLEMS. 🍕",
+ "EMERGENCY BOYFRIEND MODE ACTIVATED. 🚨"
+ ],
+ c:1
+},
+{
+ emoji:"🐱",
+ q:"You caught me sleeping. What's your next move?",
+ a:[
+ "Take 500 pictures",
+ "Wake you up for kisses",
+ "Draw eyebrows on you",
+ "Sleep too"
+ ],
+ r:[
+ "MY CAMERA ROLL IS READY. 📸",
+ "KISS ATTACK! MWA MWA. 😘",
+ "WHY ARE YOU A MENACE? 😭",
+ "THE SLEEPY COUPLE. 💤"
+ ],
+ c:0
+},
+{
+ emoji:"🍕",
+ q:"I have 1 slice of pizza. I give you half. How much do I have left?",
+ a:["Half","One whole pizza","Zero because you ate it","Emotional damage"],
+ r:[
+ "MATH GENIUS! 🧠",
+ "WHAT KIND OF MATH IS THIS? 😂",
+ "YOU KNOW ME TOO WELL. 🍕",
+ "THE PIZZA LAWYER HAS BEEN CONTACTED. 😭"
+ ],
+ c:0
+},
+{
+ emoji:"😭",
+ q:"If I say 'we need to talk', what do you do?",
+ a:[
+ "Start panicking",
+ "Prepare a defense",
+ "Ask if you brought snacks",
+ "Pretend the WiFi disconnected"
+ ],
+ r:[
+ "HAHAHA. SAME ENERGY. 😭",
+ "COURT IS NOW IN SESSION. ⚖️",
+ "WHY IS FOOD ALWAYS INVOLVED? 😂",
+ "SUSPICIOUS BEHAVIOR DETECTED. 🚨"
+ ],
+ c:2
+},
+{
+ emoji:"💗",
+ q:"How many kisses do I deserve?",
+ a:[
+ "One",
+ "Ten",
+ "One million",
+ "None. I'm charging rent."
+ ],
+ r:[
+ "ONE?! I AM FILING A COMPLAINT. 😭",
+ "ACCEPTABLE. FOR NOW. 😘",
+ "CORRECT! UNLIMITED KISSES! 💋",
+ "BOYFRIEND HAS LEFT THE CHAT. 💀"
+ ],
+ c:2
+},
+{
+ emoji:"👑",
+ q:"FINAL BOSS: Who is the luckiest person alive?",
+ a:[
+ "Me, because I have you",
+ "You, because you have me",
+ "The cat",
+ "The potato"
+ ],
+ r:[
+ "AWWW. YOU WIN MY HEART. 🥺❤️",
+ "CONFIDENT MUCH? HAHAHA. 😭",
+ "THE CAT IS GETTING TOO MUCH CREDIT. 🐱",
+ "THE POTATO IS NOT EVEN REAL. 💀"
+ ],
+ c:0
+}
+];
+
+let current=0,points=0,locked=false;
+
+function begin(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ current=0;points=0;
+ show();
+}
+
+function show(){
+ locked=false;
+ let d=data[current];
+ document.getElementById("count").textContent=
+ "QUESTION "+(current+1)+" / "+data.length;
+ document.getElementById("bar").style.width=
+ (current/data.length*100)+"%";
+ document.getElementById("emoji").textContent=d.emoji;
+ document.getElementById("question").textContent=d.q;
+ document.getElementById("reaction").textContent="";
+ document.getElementById("next").classList.add("hidden");
+
+ let area=document.getElementById("answers");
+ area.innerHTML="";
+ d.a.forEach((answer,i)=>{
+  let b=document.createElement("button");
+  b.className="choice";
+  b.textContent=answer;
+  b.onclick=()=>choose(i);
+  area.appendChild(b);
+ });
+}
+
+function choose(i){
+ if(locked)return;
+ locked=true;
+ let d=data[current];
+ if(i===d.c)points++;
+
+ document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+ document.getElementById("reaction").textContent=d.r[i];
+ document.getElementById("next").textContent=
+ current===data.length-1?"REVEAL MY FATE ♡":"NEXT QUESTION →";
+ document.getElementById("next").classList.remove("hidden");
+}
+
+function advance(){
+ current++;
+ if(current<data.length)show();
+ else finish();
+}
+
+function finish(){
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("bar").style.width="100%";
+
+ let rank=points===7?"CERTIFIED PERFECT GIRL! 👑":
+ points>=5?"PROFESSIONAL CUTIE! 🎀":
+ points>=3?"CHAOTIC BUT LOVABLE! 😂":
+ "UNDER BOYFRIEND INVESTIGATION! 🚨";
+
+ document.getElementById("rank").textContent=rank;
+ document.getElementById("score").textContent=
+ "You scored "+points+" out of 7. "+
+ "The boyfriend department has reviewed your answers. 😂";
+}
+
+function restart(){
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
